@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Majest</title>
+<meta name="claude:search" content="Website for One Majest, an early-stage research project on human-centered agentic AI. Visitors read about Majest Thinks, Majest Labs and Majest Financial, how they connect, and the first study. Landing page with a Monet painting of a footbridge over a lily pond behind the headline and plain white, black and grey sections below.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f4f4f0);--soft:light-dark(#55554f,#b5b5ad);--slab:light-dark(#d8d8d4,#2c2c2a);--card:light-dark(#fff,#1a1a19);--line:light-dark(#b4b4ae,#50504b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.slab{background:var(--slab)}
+h1,h2,h3,p,ol,dl,dd{margin:0}
+h1,h2{font-weight:500;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(34px,4.4vw,52px)}h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:24px;font-weight:500;line-height:1.2}
+p{max-width:66ch}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+header{padding:12px max(5vw,16px)}
+header .in{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;justify-content:space-between}
+header a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+header nav{display:flex;flex-wrap:wrap;gap:0 22px;font-size:16px}header nav a:hover{text-decoration:underline}
+.logo{font-size:24px;font-weight:600;letter-spacing:-.02em}
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,5vw,72px);align-items:end}
+.hero p{font-size:19px}
+.art{background:linear-gradient(#0c1a1626,#0c1a1673 45%,#0c1a16b3),#2c4238 url(monet-water-lily-pond.jpg) center 22%/cover;color:#fff;min-height:min(76vh,680px);display:grid;align-items:end}
+.art .in{width:100%;margin:0 auto}.art h1,.art p{text-shadow:0 1px 14px #0009}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:44px}
+.trio article{border-top:3px solid var(--ink);padding-top:18px}
+.trio p{margin-top:12px}
+dl{margin-top:20px;font-size:16px}dt{color:var(--soft);margin-top:12px}
+.loop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;padding:0;margin-top:40px;gap:4px}
+.loop li{background:var(--slab);padding:20px 16px 24px 30px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%);font-size:15px;line-height:1.4}
+.loop b{display:block;font-size:17px;font-weight:600;margin-bottom:6px;overflow-wrap:normal}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px)}
+.lead{font-size:19px}
+footer{background:#111;color:#f4f4f0;padding:44px max(5vw,16px)}
+footer .in{display:flex;flex-wrap:wrap;gap:20px 60px;justify-content:space-between}
+footer p{font-size:15px;max-width:60ch}
+@media(max-width:900px){.hero,.two,.trio{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:minmax(0,1fr)}.loop li{clip-path:none;padding:16px 18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="in"><a class="logo" href="#top">One Majest</a>
+<nav aria-label="Main"><a href="#thinks">Thinks</a><a href="#labs">Labs</a><a href="#financial">Financial</a></nav></div></header>
+<main id="top">
+<section class="band art"><div class="in hero">
+<h1>AI that makes the human more capable, not just more automated</h1>
+<p>AI agents are taking on work that professionals still answer for. One Majest studies what that does to human judgment, and how to build agents people can question, verify and overrule.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>One question, taken from research to practice</h2>
+<div class="trio">
+<article id="thinks"><h3>Majest Thinks</h3><p>Studies human agency, cognitive autonomy and how people make decisions with AI agents.</p>
+<dl><dt>Produces</dt><dd>Papers, frameworks and findings</dd><dt>Judged by</dt><dd>Research quality and contribution</dd><dt>Now</dt><dd>Designing the first study</dd></dl></article>
+<article id="labs"><h3>Majest Labs</h3><p>Turns research into tools for evaluating agents, verifying their work and supporting human oversight.</p>
+<dl><dt>Produces</dt><dd>Prototypes and evaluation systems</dd><dt>Judged by</dt><dd>Technical validation</dd><dt>Now</dt><dd>Planning test cases for the first study</dd></dl></article>
+<article id="financial"><h3>Majest Financial</h3><p>Explores how those tools could help wealth managers, advisory firms and the companies building AI for them.</p>
+<dl><dt>Aims to produce</dt><dd>Products and services for financial firms</dd><dt>Judged by</dt><dd>Usefulness to customers</dd><dt>Now</dt><dd>Learning how firms check AI today</dd></dl></article>
+</div>
+<ol class="loop" aria-label="How the work connects">
+<li><b>Research</b>Ask what helps people judge an agent’s work</li>
+<li><b>Experiment</b>Test it with realistic cases</li>
+<li><b>Apply</b>Build what works into tools</li>
+<li><b>Feedback</b>See where it fails in practice</li>
+<li><b>Research again</b>Let that set the next question</li>
+</ol></div></section>
+
+<section class="band slab" id="research"><div class="in two">
+<h2>The first study</h2><p class="lead">Human Agency and Cognitive Autonomy in the Age of Agentic AI is our research program. It starts with financial decisions, where a mistake can be hidden several steps back and a person is still accountable.</p>
+</div></section>
+</main>
+<footer><div class="in"><div><span class="logo">One Majest</span><p>Human-centered agentic AI. Founded by Nisha Sapkota.</p></div>
+<p>One Majest is an early-stage independent research project. It does not provide investment, tax or legal advice. Painting: Claude Monet, <a href="https://www.nationalgallery.org.uk/paintings/claude-monet-the-water-lily-pond">The Water-Lily Pond</a>, 1899, National Gallery, London.</p></div></footer>
+</body></html>
