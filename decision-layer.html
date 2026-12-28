@@ -40,6 +40,8 @@ label{display:block}textarea{display:block;width:100%;margin-top:8px;padding:10p
 .parts{display:grid;grid-template-columns:max-content 1fr;gap:8px 24px;margin-bottom:0}.parts dt{font-weight:600}.parts dd{margin:0}
 footer{background:#111;color:#f4f4f0;padding-block:24px;font-size:15px}
 @media(max-width:480px){.parts{grid-template-columns:1fr;gap:0}.parts dd{margin-bottom:12px}}
+/* embed: the study shown inside thinks.html, which already has the header, title and six parts */
+.embed body{min-height:0}.embed :is(header,footer,.hero,.six){display:none}.embed .page{padding:clamp(20px,3vw,36px) clamp(16px,3vw,36px)}
 </style></head><body>
 <header><a class="logo" href="index.html"><span>One Majest<small>Research on human-centric AI</small></span></a>
 <nav aria-label="Main"><a href="thinks.html" aria-current="page">Thinks</a><a href="index.html#labs">Labs</a><a href="financial.html">Financial</a></nav></header>
@@ -89,6 +91,9 @@ const CASES=[
  o:['Book this train','Look for an earlier train'],rec:0,right:0,w:'Your colleague would reach the office at 13:10, which is 50 minutes before the meeting.',
  x:'12:55 plus 15 minutes is 13:10, which is 50 minutes early. The rule asks for 45.'}];
 const SURE=['Guessing','Fairly sure','Certain'],KEY='majest-decision-layer-v1',app=document.getElementById('app');
+const embed=new URLSearchParams(location.search).has('embed')&&parent!==window;
+const tell=m=>embed&&parent.postMessage({study:m},'*');
+if(embed){document.documentElement.classList.add('embed');const size=new ResizeObserver(()=>tell({height:Math.ceil(document.body.getBoundingClientRect().height)}));size.observe(document.body)}
 const byId=Object.fromEntries(CASES.map(c=>[c.id,c]));
 const forced=(new URLSearchParams(location.search).get('group')||'').toUpperCase();
 const rnd=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
@@ -101,7 +106,7 @@ const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(st))}catch{}};
 const $=id=>document.getElementById(id);
 const pick=(k,l,cur,label)=>`<div><p id="${k}l">${label}</p><div class="pick" role="group" aria-labelledby="${k}l">${l.map((x,n)=>`<button type="button" id="${k}${n}" aria-pressed="${cur===n}">${x}</button>`).join('')}</div></div>`;
 const wire=(k,n,fn)=>{for(let j=0;j<n;j++)$(k+j).onclick=()=>{fn(j);save();draw();$(k+j).focus()}};
-const show=(html,focus)=>{app.innerHTML=html;if(focus){scrollTo(0,0);app.querySelector('h1,h2').focus({preventScroll:true})}};
+const show=(html,focus)=>{app.innerHTML=html;if(focus){scrollTo(0,0);tell({top:true});app.querySelector(embed?'h2':'h1,h2').focus({preventScroll:true})}};
 const secs=(a,b)=>Math.round((b-a)/100)/10;
 
 function intro(focus){show(`<section class="hero"><div class="col"><p class="tag">Majest Thinks · Research project 1</p><h1 tabindex="-1">Majest Decision Layer</h1>
@@ -145,9 +150,9 @@ ${st.group==='B'?`<p>Before you saw the AI’s recommendation, you chose the rig
 <p>The AI’s recommendations weren’t live. We wrote all ten in advance and put mistakes in three of them, so everyone gets the same test.</p>
 <h2>Case by case</h2>
 ${r.map(x=>`<div class="res"><h3>${x.c.t}</h3><p><b>${x.wrong?(x.ok?'You caught an AI mistake.':'You approved an AI mistake.'):(x.ok?'You approved a good recommendation.':'You rejected a good recommendation.')}</b> The AI said “${x.c.o[x.c.rec]}”.</p><p>${x.c.x}</p></div>`).join('')}
-<h2>The six parts of the decision layer</h2>
+<div class="six stack"><h2>The six parts of the decision layer</h2>
 <p>This first study covers Judgment and Trust. The other parts are ideas we plan to test later.</p>
-<dl class="parts"><dt>Context</dt><dd>What did the AI know, and what did it miss?</dd><dt>Judgment</dt><dd>Did the person think it through themselves?</dd><dt>Risk</dt><dd>Do people check more when the stakes are high?</dd><dt>Trust</dt><dd>Do people rely on the AI when it’s right and doubt it when it’s wrong?</dd><dt>Control</dt><dd>Can the person change or stop the action?</dd><dt>Accountability</dt><dd>Can the person explain and own the decision?</dd></dl>
+<dl class="parts"><dt>Context</dt><dd>What did the AI know, and what did it miss?</dd><dt>Judgment</dt><dd>Did the person think it through themselves?</dd><dt>Risk</dt><dd>Do people check more when the stakes are high?</dd><dt>Trust</dt><dd>Do people rely on the AI when it’s right and doubt it when it’s wrong?</dd><dt>Control</dt><dd>Can the person change or stop the action?</dd><dt>Accountability</dt><dd>Can the person explain and own the decision?</dd></dl></div>
 <button type="button" id="again">Start again</button></div></div>`,focus);
  $('note').value=st.note;$('note').oninput=e=>{st.note=e.target.value;save()};
  $('dl').onclick=()=>{const u=URL.createObjectURL(new Blob(['\ufeff'+csv()],{type:'text/csv'})),l=document.createElement('a');l.href=u;l.download=`majest-decision-layer-${st.pid}.csv`;l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};

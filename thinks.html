@@ -44,6 +44,7 @@ header nav a[aria-current]{font-weight:600;box-shadow:inset 0 -3px var(--ink)}
 .three div{border-top:3px solid var(--ink);padding-top:18px}.three p{margin-top:10px}
 .limits{margin:0;padding-left:20px;max-width:66ch}.limits li+li{margin-top:12px}
 @media(max-width:900px){.three{grid-template-columns:minmax(0,1fr)}}
+.study{display:block;width:100%;height:760px;border:1px solid var(--line);background:var(--bg);scroll-margin-top:16px}
 </style></head><body>
 <header><div class="in"><a class="logo" href="./"><span>One Majest<small>Research on human-centric AI</small></span></a>
 <nav aria-label="Main"><a href="thinks.html" aria-current="page">Thinks</a><a href="./#labs">Labs</a><a href="financial.html">Financial</a></nav></div></header>
@@ -56,8 +57,8 @@ header nav a[aria-current]{font-weight:600;box-shadow:inset 0 -3px var(--ink)}
 <section class="band" id="decision-layer"><div class="in">
 <div class="proj"><div><p class="meta">Research project 1 · Preparing the pilot</p><h2>Majest Decision Layer</h2>
 <p class="lead">A layer between an AI’s recommendation and a person’s final decision. Our first study uses ten everyday work situations. An AI recommends what to do, and you decide whether to approve it.</p></div>
-<a class="btn" href="decision-layer.html">Try the study</a></div>
-<p class="meta">You don’t need any special knowledge. Your answers stay in your browser unless you choose to download and send them.</p>
+<a class="btn" href="decision-layer.html">Open full screen</a></div>
+<iframe class="study" id="study" src="decision-layer.html?embed" title="Majest Decision Layer study"></iframe>
 </div></section>
 
 <section class="band slab"><div class="in">
@@ -81,4 +82,13 @@ header nav a[aria-current]{font-weight:600;box-shadow:inset 0 -3px var(--ink)}
 </main>
 <footer><div class="in"><div><span class="logo">One Majest</span><p>Human-centric agentic AI. Founded by Nisha Sapkota.</p></div>
 <p>One Majest is an early-stage independent research project. It does not provide investment, tax or legal advice.</p></div></footer>
+<script>{
+const frame=document.getElementById('study');
+addEventListener('message',e=>{
+ if(e.source!==frame.contentWindow||!e.data?.study)return;
+ const {height,top}=e.data.study;
+ if(height>0)frame.style.height=height+2+'px';
+ if(top)frame.scrollIntoView({block:'start',behavior:'instant'});
+});
+}</script>
 </body></html>
