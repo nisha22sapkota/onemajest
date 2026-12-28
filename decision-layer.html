@@ -15,6 +15,7 @@ h1:focus,h2:focus{outline:none}
 p{max-width:66ch}a{color:inherit;text-underline-offset:4px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 header,footer{padding:12px max(5vw,16px)}
+header{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;justify-content:space-between}header nav{display:flex;flex-wrap:wrap;gap:0 22px;font-size:16px}header nav a:hover{text-decoration:underline}header nav a[aria-current]{font-weight:600;box-shadow:inset 0 -3px var(--ink)}
 header a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .logo{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
 .logo small{display:block;font-size:14px;font-weight:400;letter-spacing:0;color:var(--soft);margin-top:3px}
@@ -40,7 +41,8 @@ label{display:block}textarea{display:block;width:100%;margin-top:8px;padding:10p
 footer{background:#111;color:#f4f4f0;padding-block:24px;font-size:15px}
 @media(max-width:480px){.parts{grid-template-columns:1fr;gap:0}.parts dd{margin-bottom:12px}}
 </style></head><body>
-<header><a class="logo" href="index.html"><span>One Majest<small>Research on human-centric AI</small></span></a></header>
+<header><a class="logo" href="index.html"><span>One Majest<small>Research on human-centric AI</small></span></a>
+<nav aria-label="Main"><a href="thinks.html" aria-current="page">Thinks</a><a href="index.html#labs">Labs</a><a href="financial.html">Financial</a></nav></header>
 <main id="app"><div class="page"><p class="col">This study needs JavaScript.</p></div></main>
 <footer><p>One Majest is an early-stage independent research project. All people, companies and cases in this study are fictional.</p></footer>
 <script>{
