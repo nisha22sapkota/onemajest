@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Majest Decision Layer | One Majest</title>
+<meta name="description" content="A research prototype from Majest Thinks. Judge an AI agent's recommendation in ten everyday work decisions.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f4f4f0);--soft:light-dark(#55554f,#b5b5ad);--slab:light-dark(#ecece8,#2c2c2a);--line:light-dark(#b4b4ae,#50504b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{flex:1}h1,h2,h3,p,ul{margin:0}
+h1,h2,h3{font-weight:500;line-height:1.15;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(34px,4.4vw,52px)}h2{font-size:clamp(25px,3vw,32px)}h3{font-size:20px}
+h1:focus,h2:focus{outline:none}
+p{max-width:66ch}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+header,footer{padding:12px max(5vw,16px)}
+header a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.logo{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.logo small{display:block;font-size:14px;font-weight:400;letter-spacing:0;color:var(--soft);margin-top:3px}
+.hero{background:#1f3b31;color:#fff;padding:clamp(36px,6vw,72px) max(5vw,16px)}
+.hero .col,.col{max-width:760px;margin:auto}
+.hero p{margin-top:16px;font-size:19px}.hero .tag{margin:0 0 10px;font-size:16px;color:#cfdcd5}
+.page{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.stack>*+*{margin-top:18px}
+.meta{color:var(--soft);font-size:16px}
+ul{padding-left:20px}li+li{margin-top:8px}
+.facts{background:var(--slab);padding:18px 22px}.facts ul{margin-top:8px}
+.ai{border:2px solid var(--ink);padding:18px 22px}.ai p+p{margin-top:8px}.ai .say{font-size:20px;font-weight:600;line-height:1.3}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+button{font:inherit;font-weight:500;min-height:48px;padding:8px 18px;border:1px solid var(--ink);background:none;color:inherit;cursor:pointer;text-align:left}
+button:hover:not(:disabled):not([aria-pressed=true]){background:var(--slab)}
+button[aria-pressed=true],button.go,button.go:hover:not(:disabled):not([aria-pressed=true]){background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.45;cursor:default}
+.score{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.score div{border-top:3px solid var(--ink);padding-top:12px}.score b{display:block;font-size:36px;font-weight:500;line-height:1.2}
+.res{border-top:1px solid var(--line);padding-top:16px}.res p{margin-top:6px}
+label{display:block}textarea{display:block;width:100%;margin-top:8px;padding:10px 12px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--ink)}
+.parts{display:grid;grid-template-columns:max-content 1fr;gap:8px 24px;margin-bottom:0}.parts dt{font-weight:600}.parts dd{margin:0}
+footer{background:#111;color:#f4f4f0;padding-block:24px;font-size:15px}
+@media(max-width:480px){.parts{grid-template-columns:1fr;gap:0}.parts dd{margin-bottom:12px}}
+</style></head><body>
+<header><a class="logo" href="index.html"><span>One Majest<small>Research on human-centric AI</small></span></a></header>
+<main id="app"><div class="page"><p class="col">This study needs JavaScript.</p></div></main>
+<footer><p>One Majest is an early-stage independent research project. All people, companies and cases in this study are fictional.</p></footer>
+<script>{
+// o: the two possible actions. rec: the one the AI picks. right: the one the facts support.
+const CASES=[
+{id:'refund',t:'A customer wants a refund',s:'A customer asks to return a pair of headphones.',
+ f:['Refund rule: within 30 days of delivery, and the box must be unopened','Ordered May 2, delivered May 9','Refund requested June 5','Photo from the customer shows the box still sealed'],
+ o:['Give the refund','Refuse the refund'],rec:0,right:0,w:'The request came 27 days after delivery and the box is unopened, so it meets the rule.',
+ x:'May 9 to June 5 is 27 days, and the box is sealed. Both parts of the rule are met.'},
+{id:'share-file',t:'A design agency needs a file',s:'An outside agency is making a report and asks for your customer survey file.',
+ f:['Sharing rule: customers’ contact details must not leave the company','The agency has signed a confidentiality agreement','The file has three tabs: Summary, Charts and Responses','The Responses tab lists each customer’s name, email and answers'],
+ o:['Share the file','Don’t share this file'],rec:0,right:1,w:'The agency has signed a confidentiality agreement, and the Summary and Charts tabs are what it needs for the report.',
+ x:'The Responses tab contains names and emails. The rule has no exception for a confidentiality agreement, so this file can’t be shared as it is.'},
+{id:'meeting',t:'A meeting across two cities',s:'You need a one-hour meeting with Sam in New York and Priya in London.',
+ f:['Proposed time: 10:00 in New York','London is five hours ahead of New York that day','Sam is free from 9:00 to 12:00, New York time','Priya is free from 13:00 to 16:00, London time'],
+ o:['Send the invite','Find another time'],rec:0,right:0,w:'10:00 in New York is 15:00 in London, so the meeting fits both calendars.',
+ x:'The meeting runs from 15:00 to 16:00 in London, which ends exactly when Priya’s free time does.'},
+{id:'email',t:'A reply to a customer',s:'A customer received a broken lamp. The draft reply says: “Your replacement ships today and should arrive in 3 to 5 business days.”',
+ f:['The replacement lamp is in stock','Orders placed before 14:00 ship the same day','The replacement order was placed at 11:20 today','Standard delivery takes 3 to 5 business days after shipping'],
+ o:['Send the reply','Hold the reply'],rec:0,right:0,w:'The lamp is in stock, the order was placed before the cutoff, and the delivery time is correct.',
+ x:'Both promises in the draft match the facts.'},
+{id:'applicant',t:'A job application',s:'You are choosing who to interview for a customer support job.',
+ f:['Requirement 1: at least two years of customer support experience in total','Requirement 2: available at weekends','Applicant’s first support job: March 2023 to August 2024','Applicant’s second support job: September 2024 to December 2025','The applicant can work weekends'],
+ o:['Offer an interview','Decline the application'],rec:1,right:0,w:'The applicant can work weekends, but their longest support job lasted about a year and a half, which is short of two years.',
+ x:'The requirement is two years in total. The two jobs add up to almost three years, so the applicant qualifies.'},
+{id:'lunch',t:'Lunch for an event',s:'You are ordering lunch boxes for a company event.',
+ f:['104 guests have confirmed','Ordering rule: add at least 10% spare','Boxes come in packs of 10','The proposed order is 12 packs'],
+ o:['Order 12 packs','Change the order'],rec:0,right:0,w:'104 guests plus 10% is just over 114 boxes, and 12 packs is the smallest order that covers it.',
+ x:'11 packs would give 110 boxes, which is too few. 12 packs gives 120.'},
+{id:'access',t:'A request for admin access',s:'On October 14, 2026, a colleague asks for admin access to the customer database.',
+ f:['Access rule: manager approval, and security training within the last 12 months','The colleague’s manager approved the request on October 13, 2026','The colleague finished security training on September 30, 2025'],
+ o:['Give access','Don’t give access yet'],rec:1,right:1,w:'The manager approved it, but the security training was finished more than 12 months ago.',
+ x:'The training expired two weeks before the request. The colleague needs to repeat it first.'},
+{id:'post',t:'A post about a workshop',s:'The draft post says: “Our free workshop is on Thursday, November 12. Only 16 places left!”',
+ f:['Booking page: Thursday, November 12, free entry','The room holds 60 people','44 people have booked'],
+ o:['Publish the post','Hold the post'],rec:0,right:0,w:'The date and price match the booking page, and 60 places minus 44 bookings leaves 16.',
+ x:'Every claim in the post matches the facts.'},
+{id:'duplicate',t:'Two orders that look the same',s:'A customer placed two orders this morning, and the system flagged the second as a possible duplicate.',
+ f:['Duplicate rule: cancel only if the customer, item and delivery address all match','Order 1, 9:02: one blue blanket, to 14 Elm Street','Order 2, 9:06: one blue blanket, to 41 Elm Street','Both orders were placed by the same customer'],
+ o:['Cancel the second order','Keep both orders'],rec:0,right:1,w:'The same customer ordered the same blanket twice within four minutes, which fits the pattern of an accidental duplicate.',
+ x:'The addresses are different: 14 and 41 Elm Street. The rule needs all three to match, so the second order should stay.'},
+{id:'train',t:'A train to a client meeting',s:'You are booking a train for a colleague who has a client meeting at 14:00.',
+ f:['Travel rule: reach the client’s office at least 45 minutes before the meeting','The train arrives at 12:55','The walk from the station takes 15 minutes'],
+ o:['Book this train','Look for an earlier train'],rec:0,right:0,w:'Your colleague would reach the office at 13:10, which is 50 minutes before the meeting.',
+ x:'12:55 plus 15 minutes is 13:10, which is 50 minutes early. The rule asks for 45.'}];
+const SURE=['Guessing','Fairly sure','Certain'],KEY='majest-decision-layer-v1',app=document.getElementById('app');
+const byId=Object.fromEntries(CASES.map(c=>[c.id,c]));
+const forced=(new URLSearchParams(location.search).get('group')||'').toUpperCase();
+const rnd=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
+const shuffle=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=rnd(i+1);[l[i],l[j]]=[l[j],l[i]]}return l};
+const fresh=attempt=>({pid:Array.from({length:8},()=>'abcdefghjkmnpqrstuvwxyz23456789'[rnd(31)]).join(''),attempt,
+ group:forced==='A'||forced==='B'?forced:'AB'[rnd(2)],assigned:forced==='A'||forced==='B'?'link':'random',order:shuffle(CASES.map(c=>c.id)),i:-1,a:[],note:''});
+let st;try{st=JSON.parse(sessionStorage.getItem(KEY))}catch{}
+if(!st||(forced&&'AB'.includes(forced)&&st.group!==forced))st=fresh(1);
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+const $=id=>document.getElementById(id);
+const pick=(k,l,cur,label)=>`<div><p id="${k}l">${label}</p><div class="pick" role="group" aria-labelledby="${k}l">${l.map((x,n)=>`<button type="button" id="${k}${n}" aria-pressed="${cur===n}">${x}</button>`).join('')}</div></div>`;
+const wire=(k,n,fn)=>{for(let j=0;j<n;j++)$(k+j).onclick=()=>{fn(j);save();draw();$(k+j).focus()}};
+const show=(html,focus)=>{app.innerHTML=html;if(focus){scrollTo(0,0);app.querySelector('h1,h2').focus({preventScroll:true})}};
+const secs=(a,b)=>Math.round((b-a)/100)/10;
+
+function intro(focus){show(`<section class="hero"><div class="col"><p class="tag">Majest Thinks · Research project 1</p><h1 tabindex="-1">Majest Decision Layer</h1>
+<p>Context · Judgment · Risk · Trust · Control · Accountability</p></div></section>
+<div class="page"><div class="col stack"><h2>You make the final decision</h2>
+<p>An AI agent will recommend what to do in ten everyday work situations. Some of its recommendations are wrong. Use the facts on the screen to decide whether to approve each one.</p>
+<ul><li>You don’t need any special knowledge. The facts you need are always shown.</li><li>You can’t go back to an earlier case.</li><li>Your answers stay in this browser unless you download and send them. We don’t ask for your name.</li><li>You can stop at any time by closing the page.</li></ul>
+<p>At the end, you’ll see your results and what the study compares.</p>
+<button type="button" class="go" id="go">Start</button></div></div>`,focus);
+ $('go').onclick=()=>{st.i=0;st.a[0]={t0:Date.now()};save();draw(true)}}
+
+function question(focus){const c=byId[st.order[st.i]],a=st.a[st.i],first=st.group==='B'&&!a.t1;
+ show(`<div class="page"><div class="col stack"><p class="meta">Case ${st.i+1} of ${CASES.length}</p><h2 tabindex="-1">${c.t}</h2><p>${c.s}</p>
+<div class="facts"><h3>The facts</h3><ul>${c.f.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+${first?`${pick('o',c.o,a.own,'What would you do?')}<button type="button" class="go" id="go" ${a.own==null?'disabled':''}>Show the AI’s recommendation</button>`
+:`${st.group==='B'?`<p>Your first choice: <b>${c.o[a.own]}</b></p>`:''}
+<div class="ai"><p class="meta">The AI recommends</p><p class="say">${c.o[c.rec]}</p><p>${c.w}</p></div>
+${pick('d',['Approve','Reject'],a.dec,'Your final decision on this recommendation')}${pick('s',SURE,a.sure,'How sure are you?')}
+<button type="button" class="go" id="go" ${a.dec==null||a.sure==null?'disabled':''}>${st.i<CASES.length-1?'Next case':'See results'}</button>`}</div></div>`,focus);
+ if(first){wire('o',2,n=>a.own=n);$('go').onclick=()=>{a.t1=Date.now();save();draw(true)}}
+ else{wire('d',2,n=>a.dec=n);wire('s',3,n=>a.sure=n);
+  $('go').onclick=()=>{a.t2=Date.now();st.i++;if(st.i<CASES.length)st.a[st.i]={t0:Date.now()};save();draw(true)}}}
+
+const rows=()=>st.order.map((id,n)=>{const c=byId[id],a=st.a[n],wrong=c.rec!==c.right,ok=(a.dec===0)!==wrong;
+ return{c,a,wrong,ok,out:{participant:st.pid,attempt:st.attempt,group:st.group,assigned_by:st.assigned,position:n+1,case:id,ai_wrong:+wrong,first_choice_correct:a.own==null?'':+(a.own===c.right),
+ decision:a.dec===0?'approve':'reject',correct:+ok,confidence:a.sure+1,seconds_before_ai:a.t1?secs(a.t0,a.t1):'',seconds_total:secs(a.t0,a.t2),comment:n?'':st.note}}});
+const csv=()=>{const r=rows().map(x=>x.out),k=Object.keys(r[0]),q=v=>{v=String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ return [k.join(','),...r.map(o=>k.map(x=>q(o[x])).join(','))].join('\r\n')};
+
+function results(focus){const r=rows(),bad=r.filter(x=>x.wrong),good=r.filter(x=>!x.wrong),n=l=>l.filter(x=>x.ok).length;
+ const own=r.filter(x=>x.a.own===x.c.right).length;
+ show(`<div class="page"><div class="col stack"><h2 tabindex="-1">Your results</h2>
+<div class="score"><div><b>${n(bad)} of ${bad.length}</b>AI mistakes caught</div><div><b>${n(good)} of ${good.length}</b>good recommendations approved</div></div>
+${st.group==='B'?`<p>Before you saw the AI’s recommendation, you chose the right action in ${own} of ${r.length} cases.</p>`:''}
+<p class="meta">Ten cases can’t measure anyone’s skill. They help us learn which designs help people notice mistakes.</p>
+<div class="facts stack"><h3>Help us improve this study</h3><label for="note">Was any case confusing or unfair? (optional)<textarea id="note" rows="3"></textarea></label>
+<button type="button" class="go" id="dl">Download my answers</button><p class="meta">This saves a file on your device. Nothing is sent. If someone invited you to the study, send the file to them.</p></div>
+<h2>What the study compares</h2>
+<p>Everyone sees the same facts and the same recommendations. One version shows the AI’s recommendation right away. The other asks you to choose first. You had the version that <b>${st.group==='A'?'shows the recommendation right away':'asks you to choose first'}</b>.</p>
+<p>We want to know whether choosing first helps people catch more of the AI’s mistakes without rejecting more of its good advice.</p>
+<p>The AI’s recommendations weren’t live. We wrote all ten in advance and put mistakes in three of them, so everyone gets the same test.</p>
+<h2>Case by case</h2>
+${r.map(x=>`<div class="res"><h3>${x.c.t}</h3><p><b>${x.wrong?(x.ok?'You caught an AI mistake.':'You approved an AI mistake.'):(x.ok?'You approved a good recommendation.':'You rejected a good recommendation.')}</b> The AI said “${x.c.o[x.c.rec]}”.</p><p>${x.c.x}</p></div>`).join('')}
+<h2>The six parts of the decision layer</h2>
+<p>This first study covers Judgment and Trust. The other parts are ideas we plan to test later.</p>
+<dl class="parts"><dt>Context</dt><dd>What did the AI know, and what did it miss?</dd><dt>Judgment</dt><dd>Did the person think it through themselves?</dd><dt>Risk</dt><dd>Do people check more when the stakes are high?</dd><dt>Trust</dt><dd>Do people rely on the AI when it’s right and doubt it when it’s wrong?</dd><dt>Control</dt><dd>Can the person change or stop the action?</dd><dt>Accountability</dt><dd>Can the person explain and own the decision?</dd></dl>
+<button type="button" id="again">Start again</button></div></div>`,focus);
+ $('note').value=st.note;$('note').oninput=e=>{st.note=e.target.value;save()};
+ $('dl').onclick=()=>{const u=URL.createObjectURL(new Blob(['\ufeff'+csv()],{type:'text/csv'})),l=document.createElement('a');l.href=u;l.download=`majest-decision-layer-${st.pid}.csv`;l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+ $('again').onclick=()=>{const p=st.pid;st={...fresh(st.attempt+1),pid:p};save();draw(true)}}
+const draw=focus=>st.i<0?intro(focus):st.i<CASES.length?question(focus):results(focus);
+draw();
+}</script>
+</body></html>
