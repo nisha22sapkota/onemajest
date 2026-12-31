@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Building AI That Knows When Humans Should Decide | One Majest</title>
+<meta name="description" content="A research proposal from One Majest on when AI agents should involve a person, and how to ask so the person can catch mistakes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f4f4f0);--soft:light-dark(#55554f,#b5b5ad);--slab:light-dark(#d8d8d4,#2c2c2a);--card:light-dark(#fff,#1a1a19);--line:light-dark(#b4b4ae,#50504b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.slab{background:var(--slab)}
+h1,h2,h3,p,ol,dl,dd{margin:0}
+h1,h2{font-weight:500;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(34px,4.4vw,52px)}h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:24px;font-weight:500;line-height:1.2}
+p{max-width:66ch}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+header{padding:12px max(5vw,16px)}
+header .in{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;justify-content:space-between}
+header a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+header nav{display:flex;flex-wrap:wrap;gap:0 22px;font-size:16px}header nav a:hover{text-decoration:underline}
+.logo{font-size:24px;font-weight:600;letter-spacing:-.02em}
+.logo span{line-height:1.15}.logo small{display:block;font-size:14px;font-weight:400;letter-spacing:0;color:var(--soft);margin-top:3px}
+dl{margin-top:20px;font-size:16px}dt{color:var(--soft);margin-top:12px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px)}
+.lead{font-size:19px}
+footer{background:#111;color:#f4f4f0;padding:44px max(5vw,16px)}
+footer .in{display:flex;flex-wrap:wrap;gap:20px 60px;justify-content:space-between}
+footer p{font-size:15px;max-width:60ch}
+@media(max-width:900px){.two,.three{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+header nav a[aria-current]{font-weight:600;box-shadow:inset 0 -3px var(--ink)}
+.top{background:#1f3b31;color:#fff}.top .two{align-items:end}.top :focus-visible{outline-color:#fff}
+.meta{color:var(--soft);font-size:16px}
+.proj{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between;margin-bottom:28px}
+.proj h2{margin-top:8px}.proj .lead{margin-top:14px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500}
+.btn:hover{text-decoration:underline}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:36px}
+.three div{border-top:3px solid var(--ink);padding-top:18px}.three p{margin-top:10px}
+.limits{margin:0;padding-left:20px;max-width:66ch}.limits li+li{margin-top:12px}
+@media(max-width:900px){.three{grid-template-columns:minmax(0,1fr)}}
+.top{padding-block:clamp(28px,3.5vw,48px)}
+.arch{list-style:none;margin:0;padding:0}
+.stage{padding:clamp(18px,2vw,26px) clamp(16px,2.4vw,32px);border:1px solid var(--line)}
+.stage h2{font-size:clamp(22px,2vw,27px);line-height:1.15}.stage>p{margin-top:6px}
+.core{background:#1f3b31;color:#fff;border-color:#1f3b31}
+.human{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cells{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,44px)}
+.cells li{padding:12px 0 14px;border-top:1px solid currentColor}
+.cells h3{font-size:19px}.cells p{font-size:16px;margin-top:3px}
+.paths li{border-top-width:3px;padding-bottom:0}
+.flow{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px clamp(16px,2.4vw,32px);font-size:16px;color:var(--soft)}
+.flow svg{flex:none;width:14px;height:36px}
+@media(max-width:700px){.cells{grid-template-columns:minmax(0,1fr)}.paths li+li{margin-top:16px}}
+.paper{max-width:760px;margin:auto}
+.paper h1{font-size:clamp(34px,4.4vw,50px)}.top .paper p{margin-top:16px}
+.paper h2{font-size:clamp(26px,2.6vw,32px);margin:52px 0 14px}.paper h3{font-size:21px;margin:30px 0 10px}
+.paper p{max-width:none}.paper p+p{margin-top:14px}
+.paper ul,.paper ol{margin:14px 0;padding-left:22px}.paper li+li{margin-top:9px}
+.paper>:first-child{margin-top:0}
+.paper a{overflow-wrap:anywhere}
+.tbl{overflow-x:auto;margin:20px 0}.tbl table{border-collapse:collapse;width:100%;min-width:560px;font-size:16px;line-height:1.4}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--line)}
+.tbl th{font-weight:600;border-bottom:2px solid var(--ink)}
+.held{border:1px solid var(--line);padding:16px 18px;margin:16px 0}
+.router{margin:24px 0;display:grid;grid-template-columns:minmax(0,5fr) 34px minmax(0,6fr);align-items:center;gap:0 10px}
+.router figcaption{grid-column:1/-1;color:var(--soft);font-size:16px;margin-top:14px}
+.router .q{background:#1f3b31;color:#fff;padding:20px}.router .q h3{margin:0 0 10px}.router .q ul{list-style:none;padding:0;margin:0}
+.router .to{list-style:none;padding:0;margin:0}.router .to li{border:1px solid var(--line);padding:10px 14px;line-height:1.35}
+.router .to b{display:block;font-weight:600}.router .to span{color:var(--soft);font-size:16px}
+.router svg{width:34px}
+@media(max-width:700px){.tbl table{min-width:0;font-size:15px}.tbl th,.tbl td{padding-right:10px}.router{grid-template-columns:minmax(0,1fr)}.router svg{transform:rotate(90deg);margin:10px 18px}}
+</style></head><body>
+<header><div class="in"><a class="logo" href="./"><span>One Majest<small>Research on human-centric AI</small></span></a>
+<nav aria-label="Main"><a href="architecture.html" aria-current="true">Architecture</a><a href="thinks.html">Thinks</a><a href="./#labs">Labs</a><a href="financial.html">Financial</a></nav></div></header>
+<main>
+<section class="band top"><div class="in"><div class="paper">
+<h1>Building AI That Knows When Humans Should Decide</h1>
+<p class="lead">Research proposal by Nisha Sapkota · December 29, 2026</p>
+</div></div></section>
+<article class="band"><div class="paper">
+<p class="lead"><b>Thesis:</b> An AI agent should decide when to involve a person by looking at the action itself, not at how confident it feels. Asking a person only helps if the request is designed so that the person can catch a mistake.</p>
+<p>Most recent work tests whether AI agents ask at the right time. This project also tests the other half: whether the person who is asked makes a better decision. It uses everyday work decisions, such as refunds, file sharing and scheduling, so participants need no special training.</p>
+<p>Two early prototypes exist: a ten-case online study and a rule-based decision router. Neither has been tested with participants, so this proposal reports no findings. It is a research proposal from One Majest, an independent project, and it is looking for academic feedback.</p>
+<h2>The problem</h2>
+<p>Human approval is the usual safeguard for AI agents, but approving is not the same as checking. In a company-run test, 1,053 paid testers saw one clearly dangerous command swapped into a coding session. They caught it 13.6% of the time, falling to about 5% late in long sessions (<a href="https://claude.com/blog/auto-mode-default-in-claude-code">Anthropic, 2026</a>). Anthropic sells the automated alternative it compared them with, so the result needs independent replication.</p>
+<p>Research outside coding points the same way:</p>
+<ul><li><b>People plus AI can do worse.</b> Across 106 experiments, human-AI combinations performed worse on average than the better of the two alone, with the losses concentrated in decision tasks (<a href="https://doi.org/10.1038/s41562-024-02024-1">Vaccaro et al., 2024</a>).</li><li><b>Explanations may not help.</b> People often accept wrong AI suggestions, and adding explanations does not appear to reduce this. Designs that made people think harder helped them do better when the AI was wrong, but made no significant difference overall (<a href="https://arxiv.org/abs/2102.09692">Buçinca et al., 2021</a>).</li><li><b>Confidence misleads.</b> In a study of 36 people, participants were often highly confident while missing an agent’s silent defects (<a href="https://arxiv.org/abs/2610.27801">Dissanayake et al., 2026</a>).</li></ul>
+<h2>What others have done, and what is left</h2>
+<p>Systems that decide when to involve a person already exist, so that idea alone is not new.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="Related work"><table><thead><tr><th scope="col">Line of work</th><th scope="col">What it covers</th><th scope="col">What it leaves open for this project</th></tr></thead><tbody><tr><td><a href="https://arxiv.org/abs/1711.06664">Learning to defer</a> (Madras et al., 2017)</td><td>Models that pass a decision to a person</td><td>How the request should be presented</td></tr><tr><td><a href="https://arxiv.org/abs/2506.12469">Levels of Autonomy</a> (Feng et al., 2025)</td><td>Five user roles, from operator to observer</td><td>An experimental test of the roles</td></tr><tr><td><a href="https://arxiv.org/abs/2607.13594">Safety Sentry</a> (Chen et al., 2026)</td><td>A model that routes each action to execute, ask or refuse</td><td>Whether the person asked decides well</td></tr><tr><td><a href="https://arxiv.org/abs/2610.05532">DelegationBench</a> (Pochampally, 2026)</td><td>156 scenarios testing when agents ask</td><td>Whether the person asked decides well</td></tr><tr><td><a href="https://arxiv.org/abs/2102.09692">Cognitive forcing</a> (Buçinca et al., 2021)</td><td>Designs that make people think before accepting advice. The authors suggest using them only in the few cases where they would help most.</td><td>Testing that idea when an agent takes many actions in a row</td></tr></tbody></table></div>
+<p><b>The proposed contribution</b> is to study routing and human judgment together: when an agent asks less often, and asks better, do people catch more of its mistakes? The gap is based on an initial search and on reading abstracts for most of these papers. A systematic review is the first task.</p>
+<h2>Research questions</h2>
+<ol><li><b>Who should decide?</b> Do people agree on which everyday actions an AI may take alone, and which belong to a person?</li><li><b>How often should AI ask?</b> Do people catch more mistakes when an agent asks only about risky actions, instead of every action?</li><li><b>How should AI ask?</b> Does a short decision brief help people catch mistakes, or does it make the AI more persuasive?</li></ol>
+<h2>Hypotheses</h2>
+<ul><li><b>H1 (Study 1):</b> not shown while the study is open.</li><li><b>H2:</b> People who are asked only about risky actions will catch a larger share of the mistakes in those actions than people who are asked about everything.</li><li><b>H3 (exploratory):</b> A decision brief will change how many mistakes people catch. The direction is open, because earlier work found that explanations may not reduce overreliance.</li></ul>
+<h2>The approach</h2>
+<p>A router sits between the agent and the action. It asks four questions and picks one of four paths. If several apply, the most careful one wins.</p>
+<figure class="router">
+<div class="q"><h3>AI proposes an action</h3><ul><li>Is it allowed?</li><li>Can it be undone?</li><li>Who could be harmed?</li><li>Is anything missing?</li></ul></div>
+<svg viewBox="0 0 34 14" aria-hidden="true"><path d="M0 7H32M26 1.5 32.5 7 26 12.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+<ul class="to"><li><b>Act</b><span>Low harm, can be undone</span></li><li><b>Ask a person to approve</b><span>Risky, permanent or unclear</span></li><li><b>Hand over the decision</b><span>Someone’s future, or values</span></li><li><b>Stop</b><span>Breaks a rule; approval can’t override</span></li></ul>
+<figcaption>The action decides the path, not the AI’s confidence. In the <a href="architecture.html">Majest architecture</a>, Act is Proceed, Ask is Review, and Hand over and Stop are both Escalate.</figcaption>
+</figure>
+<p>The router does not ask the AI how sure it is, because an AI can be wrong and still sound certain. Permissions and limits are enforced by ordinary code that the AI cannot override. DelegationBench offers early support for explicit rules: models followed them almost perfectly when they were stated.</p>
+<p><b>What exists today:</b> a working prototype with ten fictional cases, a decision brief and a log of who decided and why. It uses fixed rules and hand-entered facts, with no AI model yet. The rules were written for those ten cases, so its results on them are not evidence that it works.</p>
+<h2>Three studies</h2>
+<h3>Study 1: Everyday decisions with AI</h3>
+<p>Participants work through ten everyday cases with all the facts shown and decide whether to approve an AI’s recommendation. The study applies a known idea to a new setting and checks that the cases work.</p>
+<p class="held"><b>Some details are held back.</b> Knowing what this study compares could change how you answer, so its groups, hypothesis and measures will be added here when it closes. You can <a href="decision-layer.html">take the study</a> and see what it compares at the end.</p>
+<p>A pilot of about 10 people will find confusing cases, not test the hypothesis.</p>
+<h3>Study 2: Agree on who should decide</h3>
+<ul><li><b>Task:</b> at least three people independently label 40 everyday actions as Act, Ask, Hand over or Stop, without seeing the router’s answer.</li><li><b>Main measure:</b> agreement between people (Krippendorff’s alpha).</li><li><b>Then:</b> compare the router with the majority label, and with two simple rules: always ask and never ask.</li><li><b>Why it matters:</b> where people disagree, no router can be called correct. Those actions are a finding in themselves.</li></ul>
+<h3>Study 3: Ask or Act</h3>
+<p>Participants supervise a simulated agent through 30 everyday actions. Ten are risky, and four of those contain a planted mistake. Two of the 20 low-risk actions also contain one, so the cost of not asking is counted.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="Study 3 groups"><table><thead><tr><th scope="col">Group</th><th scope="col">When the agent asks</th><th scope="col">What the person sees</th></tr></thead><tbody><tr><td>A</td><td>Every action</td><td>The action and the facts</td></tr><tr><td>B</td><td>Risky actions only</td><td>The action and the facts</td></tr><tr><td>C</td><td>Risky actions only</td><td>The same, plus a brief: what is at stake, what is missing and the options</td></tr></tbody></table></div>
+<ul><li><b>Planned comparisons:</b> A with B tests how often to ask (H2). B with C tests how to ask (H3).</li><li><b>Main measure:</b> share of planted mistakes in risky actions that the person catches.</li><li><b>Also measured:</b> all mistakes that get through, correct actions rejected, number of interruptions, time and confidence.</li><li><b>Analysis:</b> mixed-effects logistic regression with random intercepts for participant and action. The sample size will come from a power analysis using pilot data, and the plan will be preregistered.</li></ul>
+<h2>Limits</h2>
+<ul><li><b>Simulated work:</b> participants face no real consequences, so they may check more or less than they would at work.</li><li><b>Known mistakes:</b> Study 1 contains more wrong recommendations than most tools would show. Study 3 has six in 30, which is still high.</li><li><b>Risk labels are judgments:</b> the current harm and “can it be undone” labels were set by hand. Study 2 tests them.</li><li><b>No live AI:</b> the recommendations are written in advance so that everyone sees the same ones.</li></ul>
+<h2>Ethics</h2>
+<p>No data will be used for publication until an ethics board has reviewed the study or confirmed that review is not needed. Participants are told that some recommendations are wrong, and learn afterward which ones and what was compared. The current study collects no names, and answers stay on the participant’s device unless they choose to send them.</p>
+<h2>Order of work</h2>
+<ol><li>Complete a systematic literature review.</li><li>Pilot Study 1 and fix unclear cases.</li><li>Obtain ethics review.</li><li>Run Study 2 and revise the router.</li><li>Preregister and run Study 3.</li><li>Release the cases, code and anonymized data.</li></ol>
+<p>A later study could test whether people decide better or worse on their own after working with the agent.</p>
+<h2>Feedback wanted</h2>
+<ol><li>Is the combination of routing and human judgment a real gap, or has it been studied under another name?</li><li>Is “share of planted mistakes caught” the right main measure, or should it be a signal-detection measure such as d′?</li><li>Does Study 3 separate how often the agent asks from how it asks?</li><li>Would you be open to advising the project, or could you suggest someone who works on this?</li></ol>
+<h2>References</h2>
+<ul><li>Anthropic. (2026). <a href="https://claude.com/blog/auto-mode-default-in-claude-code">Auto mode is now the default in Claude Code</a>. Company blog post.</li><li>Buçinca, Z., Malaya, M. B., &amp; Gajos, K. Z. (2021). <a href="https://doi.org/10.1145/3449287">To trust or to think: Cognitive forcing functions can reduce overreliance on AI in AI-assisted decision-making</a>. <i>Proceedings of the ACM on Human-Computer Interaction, 5</i>(CSCW1), 1–21.</li><li>Chen, T., Hu, C., &amp; Wang, W. (2026). <a href="https://arxiv.org/abs/2607.13594">Safety Sentry: Context-aware human intervention via execute-ask-refuse routing</a>. arXiv preprint.</li><li>Dissanayake, D., Samaradivakara, Y., Lee, H. W., Weerasinghe, Y., Saha, S., Maes, P., &amp; Nanayakkara, S. (2026). <a href="https://arxiv.org/abs/2610.27801">Looks fine to me: Understanding oversight in agentic interactions</a>. arXiv preprint.</li><li>Feng, K. J. K., McDonald, D. W., &amp; Zhang, A. X. (2025). <a href="https://arxiv.org/abs/2506.12469">Levels of autonomy for AI agents</a>. arXiv preprint.</li><li>Madras, D., Pitassi, T., &amp; Zemel, R. (2017). <a href="https://arxiv.org/abs/1711.06664">Predict responsibly: Improving fairness and accuracy by learning to defer</a>. arXiv preprint.</li><li>Pochampally, S. (2026). <a href="https://arxiv.org/abs/2610.05532">DelegationBench: Measuring when AI agents should ask before acting</a>. arXiv preprint.</li><li>Vaccaro, M., Almaatouq, A., &amp; Malone, T. (2024). <a href="https://doi.org/10.1038/s41562-024-02024-1">When combinations of humans and AI are useful: A systematic review and meta-analysis</a>. <i>Nature Human Behaviour, 8</i>(12), 2293–2303.</li></ul>
+</div></article>
+</main>
+<footer><div class="in"><div><span class="logo">One Majest</span><p>Human-centric agentic AI. Founded by Nisha Sapkota.</p></div>
+<p>One Majest is an early-stage independent research project. It does not provide investment, tax or legal advice.</p></div></footer>
+</body></html>
