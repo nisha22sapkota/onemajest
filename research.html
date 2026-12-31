@@ -108,6 +108,7 @@ header nav a[aria-current]{font-weight:600;box-shadow:inset 0 -3px var(--ink)}
 <figcaption>The action decides the path, not the AI’s confidence. In the <a href="architecture.html">Majest architecture</a>, Act is Proceed, Ask is Review, and Hand over and Stop are both Escalate.</figcaption>
 </figure>
 <p>The router does not ask the AI how sure it is, because an AI can be wrong and still sound certain. Permissions and limits are enforced by ordinary code that the AI cannot override. DelegationBench offers early support for explicit rules: models followed them almost perfectly when they were stated.</p>
+<p><b>A different view:</b> <a href="https://arxiv.org/abs/2102.09692">Buçinca et al. (2021)</a> suggest that the AI’s uncertainty should help decide when to make people think harder. This project does not claim that uncertainty is useless. It claims that confidence alone should not be enough to let an AI take a risky action. Whether adding uncertainty improves the router is an open question to test.</p>
 <p><b>What exists today:</b> a working prototype with ten fictional cases, a decision brief and a log of who decided and why. It uses fixed rules and hand-entered facts, with no AI model yet. The rules were written for those ten cases, so its results on them are not evidence that it works.</p>
 <h2>Three studies</h2>
 <h3>Study 1: Everyday decisions with AI</h3>
