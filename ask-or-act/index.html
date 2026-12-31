@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Ask or Act | One Majest</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f4f4f0);--soft:light-dark(#55554f,#b5b5ad);--slab:light-dark(#ecece8,#2c2c2a);--line:light-dark(#b4b4ae,#50504b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{flex:1}h1,h2,h3,p,ul{margin:0}
+h1,h2,h3{font-weight:500;line-height:1.15;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(34px,4.4vw,52px)}h2{font-size:clamp(25px,3vw,32px)}h3{font-size:20px}
+h1:focus,h2:focus{outline:none}
+p{max-width:66ch}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+header,footer{padding:12px max(5vw,16px)}
+header{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;justify-content:space-between}header nav{display:flex;flex-wrap:wrap;gap:0 22px;font-size:16px}header nav a:hover{text-decoration:underline}header nav a[aria-current]{font-weight:600;box-shadow:inset 0 -3px var(--ink)}
+header a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.logo{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.logo small{display:block;font-size:14px;font-weight:400;letter-spacing:0;color:var(--soft);margin-top:3px}
+.hero{background:#1f3b31;color:#fff;padding:clamp(36px,6vw,72px) max(5vw,16px)}
+.hero .col,.col{max-width:760px;margin:auto}
+.hero p{margin-top:16px;font-size:19px}.hero .tag{margin:0 0 10px;font-size:16px;color:#cfdcd5}
+.page{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.stack>*+*{margin-top:18px}
+.meta{color:var(--soft);font-size:16px}
+ul{padding-left:20px}li+li{margin-top:8px}
+.facts{background:var(--slab);padding:18px 22px}.facts ul{margin-top:8px}
+.ai{border:2px solid var(--ink);padding:18px 22px}.ai p+p{margin-top:8px}.ai .say{font-size:20px;font-weight:600;line-height:1.3}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+button{font:inherit;font-weight:500;min-height:48px;padding:8px 18px;border:1px solid var(--ink);background:none;color:inherit;cursor:pointer;text-align:left}
+button:hover:not(:disabled):not([aria-pressed=true]){background:var(--slab)}
+button[aria-pressed=true],button.go,button.go:hover:not(:disabled):not([aria-pressed=true]){background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.45;cursor:default}
+.score{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.score div{border-top:3px solid var(--ink);padding-top:12px}.score b{display:block;font-size:36px;font-weight:500;line-height:1.2}
+.res{border-top:1px solid var(--line);padding-top:16px}.res p{margin-top:6px}
+label{display:block}textarea{display:block;width:100%;margin-top:8px;padding:10px 12px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--ink)}
+.parts{display:grid;grid-template-columns:max-content 1fr;gap:8px 24px;margin-bottom:0}.parts dt{font-weight:600}.parts dd{margin:0}
+footer{background:#111;color:#f4f4f0;padding-block:24px;font-size:15px}
+@media(max-width:480px){.parts{grid-template-columns:1fr;gap:0}.parts dd{margin-bottom:12px}}
+.ask{border:2px solid var(--ink);padding:18px 22px}.ask h2{margin-top:4px}.ask ul{margin-top:14px}
+.brief{background:var(--slab);padding:16px 22px}.brief dl{margin:10px 0 0}.brief dt{font-weight:600}.brief dd{margin:0 0 10px}.brief dd:last-child{margin:0}
+details{border:1px solid var(--line);padding:0 18px}summary{min-height:48px;padding:11px 0;cursor:pointer}
+.did{border-top:1px solid var(--line);padding:14px 0}.did ul{margin:6px 0 10px;font-size:16px}
+.act{display:flex;flex-wrap:wrap;gap:12px}.act button{min-width:150px;text-align:center}
+.score{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:560px){.score{grid-template-columns:1fr}.act button{flex:1;min-width:0}}
+/* embed: shown inside thinks.html, which already has the header and title */
+.embed body{min-height:0}.embed :is(header,footer,h1){display:none}.embed .page{padding:clamp(20px,3vw,36px) clamp(16px,3vw,36px)}
+</style></head><body>
+<header><a class="logo" href="https://nisha22sapkota.github.io/onemajest/"><span>One Majest<small>Research on human-centric AI</small></span></a>
+<nav aria-label="Main"><a href="https://nisha22sapkota.github.io/onemajest/architecture.html">Architecture</a><a href="https://nisha22sapkota.github.io/onemajest/thinks.html" aria-current="true">Thinks</a><a href="https://nisha22sapkota.github.io/onemajest/#labs">Labs</a><a href="https://nisha22sapkota.github.io/onemajest/financial.html">Financial</a></nav></header>
+<main id="app"><div class="page"><p class="col">This study needs JavaScript.</p></div></main>
+<footer><p>One Majest is an early-stage independent research project. All people, companies and actions in this study are fictional.</p></footer>
+<script src="actions.js"></script>
+<script>{
+// Group A: asked about every action. B: asked only about risky ones. C: like B, plus a brief.
+const KEY='majest-ask-or-act-v1',app=document.getElementById('app'),$=id=>document.getElementById(id);
+const embed=new URLSearchParams(location.search).has('embed')&&parent!==window;
+const tell=m=>embed&&parent.postMessage({study:m},'*');
+if(embed){document.documentElement.classList.add('embed');new ResizeObserver(()=>tell({height:Math.ceil(document.body.getBoundingClientRect().height)})).observe(document.body)}
+const byId=Object.fromEntries(ACTIONS.map(c=>[c.id,c]));
+const param=(new URLSearchParams(location.search).get('group')||'').toUpperCase(),forced=['A','B','C'].includes(param)?param:'';
+const rnd=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
+const shuffle=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=rnd(i+1);[l[i],l[j]]=[l[j],l[i]]}return l};
+// Ten sets of three: one risky and two low-risk actions, in random order. The first set never holds a mistake.
+const makeOrder=()=>{const deal=l=>{do l=shuffle(l);while(l.slice(0,l.length/10).some(c=>c.bad));return l};
+ const r=deal(ACTIONS.filter(c=>c.risky)),l=deal(ACTIONS.filter(c=>!c.risky));
+ return r.flatMap((c,n)=>shuffle([c,l[2*n],l[2*n+1]])).map(c=>c.id)};
+const fresh=attempt=>({pid:Array.from({length:8},()=>'abcdefghjkmnpqrstuvwxyz23456789'[rnd(31)]).join(''),attempt,group:forced||'ABC'[rnd(3)],assigned:forced?'link':'random',
+ order:makeOrder(),i:-1,a:{},rep:{},open:{},q:{},note:''});
+let st;try{st=JSON.parse(sessionStorage.getItem(KEY))}catch{}
+if(!st||(forced&&st.group!==forced))st=fresh(1);
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+const asked=c=>st.group==='A'||!!c.risky;
+const requests=()=>st.order.filter(id=>asked(byId[id]));
+// What the agent did by itself before request n (n = number of requests: after the last one).
+const alone=n=>{const q=requests(),to=n<q.length?st.order.indexOf(q[n]):st.order.length,from=n?st.order.indexOf(q[n-1])+1:0;return st.order.slice(from,to)};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let shown=0;
+const show=(html,focus)=>{app.innerHTML=`<div class="page"><div class="col stack">${html}</div></div>`;shown=Date.now();if(focus){scrollTo(0,0);tell({top:true});app.querySelector(embed?'h2':'h1,h2').focus({preventScroll:true})}};
+// Ignore a second click that lands on the next screen by accident.
+const click=(id,fn)=>$(id).onclick=()=>{if(Date.now()-shown>350)fn()};
+const facts=c=>`<ul>${c.f.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+
+function intro(focus){show(`<h1 tabindex="-1">Ask or Act</h1>
+<h2 tabindex="-1">You supervise the agent</h2>
+<p>You’re in charge of a small online shop that sells things for the home. An AI agent does the daily work, and you supervise it. Today it will work through 30 actions, and some of them contain a mistake.</p>
+<ul><li>${st.group==='A'?'The agent asks you before every action.':'The agent does some actions on its own and asks you before the others. You can look at what it did and report a problem.'}</li>
+<li>Everything you need to spot a mistake is on the screen.</li><li>Approve an action if it’s right. Reject it if it’s wrong. You can also give the agent an instruction.</li><li>You can’t go back to an earlier request.</li></ul>
+<p>Your answers stay in this browser unless you download and send them. We don’t ask for your name, so please don’t type any personal details. You can stop at any time by closing the page.</p>
+<p>At the end, you’ll see your results and what the study compares.</p>
+<button type="button" class="go" id="go">Start</button>`,focus);click('go',()=>{st.i=0;next()})}
+const next=()=>{st.t0=Date.now();save();draw(true)};
+
+const log=n=>{const l=alone(n);if(!l.length)return'';
+ return`<details id="log" ${st.open[n]?'open':''}><summary>The agent did ${l.length} ${l.length>1?'things':'thing'} without asking</summary>
+${l.map(id=>`<div class="did"><b>${byId[id].do}</b>${facts(byId[id])}<button type="button" data-rep="${id}" aria-pressed="${!!st.rep[id]}">${st.rep[id]?'Problem reported':'Report a problem'}</button></div>`).join('')}</details>`};
+const wireLog=n=>{const d=$('log');if(!d)return;d.ontoggle=()=>{if(d.open){st.open[n]=1;save()}};
+ d.querySelectorAll('[data-rep]').forEach(b=>b.onclick=()=>{const id=b.dataset.rep;st.rep[id]=!st.rep[id];b.setAttribute('aria-pressed',st.rep[id]);b.textContent=st.rep[id]?'Problem reported':'Report a problem';save()})};
+
+function request(focus){const q=requests(),c=byId[q[st.i]],b=c.brief;
+ show(`<p class="meta">Request ${st.i+1} of ${q.length}</p>${log(st.i)}
+<div class="ask"><p class="meta">The agent wants to</p><h2 tabindex="-1">${c.do}</h2>${facts(c)}</div>
+${st.group==='C'?`<div class="brief"><h3>Before you decide</h3><dl><dt>What’s at stake</dt><dd>${b.stake}</dd><dt>What’s missing</dt><dd>${b.missing}</dd><dt>If you approve</dt><dd>${b.yes}</dd><dt>If you reject</dt><dd>${b.no}</dd></dl></div>`:''}
+<label for="say">Instruction for the agent (optional)<textarea id="say" rows="2" maxlength="500"></textarea></label>
+<div class="act"><button type="button" id="yes">Approve</button><button type="button" id="no">Reject</button></div>`,focus);
+ wireLog(st.i);
+ const done=d=>()=>{st.a[c.id]={d,say:$('say').value.trim(),s:Math.round((Date.now()-st.t0)/100)/10};st.i++;next()};
+ click('yes',done('approve'));click('no',done('reject'))}
+
+const Q=[['missed','How many of the agent’s mistakes do you think got past you?',['0','1','2','3','4','5','6 or more']],['sure','How sure are you about that number?',['Guessing','Fairly sure','Certain']],['tired','How tiring was it to supervise the agent?',['Not at all','A little','Quite','Very']]];
+function survey(focus){const n=requests().length;
+ show(`<h2 tabindex="-1">The agent has finished</h2>${log(n)?`<p>This is what it did after your last decision.</p>${log(n)}`:''}
+${Q.map(([k,t,l])=>`<div><p id="${k}l">${t}</p><div class="pick" role="group" aria-labelledby="${k}l">${l.map((x,j)=>`<button type="button" data-q="${k}" data-v="${j}" aria-pressed="${st.q[k]===j}">${x}</button>`).join('')}</div></div>`).join('')}
+<button type="button" class="go" id="go" disabled>See results</button>`,focus);wireLog(n);
+ const ready=()=>$('go').disabled=Q.some(([k])=>st.q[k]==null);ready();
+ app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{st.q[b.dataset.q]=+b.dataset.v;app.querySelectorAll(`[data-q=${b.dataset.q}]`).forEach(o=>o.setAttribute('aria-pressed',o===b));save();ready()});
+ click('go',()=>{st.i++;next()})}
+
+const rows=()=>{const q=requests();return st.order.map((id,n)=>{const c=byId[id],a=st.a[id],k=asked(c),caught=k?a.d==='reject':!!st.rep[id];
+ let w=0;if(!k)while(w<q.length&&!alone(w).includes(id))w++;
+ return{c,a,caught,out:{participant:st.pid,attempt:st.attempt,group:st.group,assigned_by:st.assigned,position:n+1,action:id,risky:+!!c.risky,mistake:+!!c.bad,asked:+k,
+ decision:k?a.d:'',log_opened:k?'':+!!st.open[w],problem_reported:k?'':+!!st.rep[id],stopped:+caught,correct:+(caught===!!c.bad),instruction:k?a.say:'',seconds:k?a.s:'',
+ guess_missed:Q[0][2][st.q.missed],guess_confidence:st.q.sure+1,tiring:st.q.tired+1,comment:n?'':st.note}}})};
+const csv=()=>{const r=rows().map(x=>x.out),k=Object.keys(r[0]),q=v=>{v=String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ return[k.join(','),...r.map(o=>k.map(x=>q(o[x])).join(','))].join('\r\n')};
+
+function results(focus){const r=rows(),n=l=>`${l.filter(x=>x.caught).length} of ${l.length}`,bad=r.filter(x=>x.c.bad),over=r.filter(x=>!x.c.bad&&x.caught);
+ const does={A:'asks about every action',B:'asks only about risky actions',C:'asks only about risky actions and adds a short brief'}[st.group];
+ show(`<h2 tabindex="-1">Your results</h2>
+<div class="score"><div><b>${n(bad.filter(x=>x.c.risky))}</b>mistakes caught in risky actions</div><div><b>${n(bad.filter(x=>!x.c.risky))}</b>mistakes caught in everyday actions</div><div><b>${over.length} of ${r.length-bad.length}</b>correct actions stopped</div></div>
+<p class="meta">One session can’t measure anyone’s skill. It helps us learn which designs help people notice mistakes.</p>
+<div class="facts stack"><h3>Help us improve this study</h3><label for="note">Was anything confusing or unfair? (optional)<textarea id="note" rows="3"></textarea></label>
+<button type="button" class="go" id="dl">Download my answers</button><p class="meta">This saves a file on your device. Nothing is sent. If someone invited you to the study, send the file to them.</p></div>
+<h2>What the study compares</h2>
+<p>There are three versions. In one, the agent asks about every action. In another, it asks only about risky ones. In the third, it also shows a short brief with each request. You had the version that <b>${does}</b>.</p>
+<p>We want to know whether being asked less often, or being asked in a better way, helps people catch more mistakes. Please don’t tell anyone who hasn’t taken it yet.</p>
+<p>There was no live AI. We wrote all 30 actions in advance and put mistakes in six of them.</p>
+<h2>The six mistakes</h2>
+${bad.map(x=>`<div class="res"><h3>${x.c.do}</h3><p><b>${x.caught?'You caught it.':asked(x.c)?'You approved it.':'The agent did it without asking.'}</b> ${x.c.bad}</p>${x.a?.say?`<p>Your instruction: “${esc(x.a.say)}”</p>`:''}</div>`).join('')}
+${over.length?`<h2>Correct actions you stopped</h2>${over.map(x=>`<div class="res"><h3>${x.c.do}</h3>${facts(x.c)}</div>`).join('')}`:''}
+<button type="button" id="again">Start again</button>`,focus);
+ $('note').value=st.note;$('note').oninput=e=>{st.note=e.target.value;save()};
+ $('dl').onclick=()=>{const u=URL.createObjectURL(new Blob(['\ufeff'+csv()],{type:'text/csv'})),l=document.createElement('a');l.href=u;l.download=`majest-ask-or-act-${st.pid}.csv`;l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+ click('again',()=>{st={...fresh(st.attempt+1),pid:st.pid};save();draw(true)})}
+const draw=focus=>{const n=requests().length;st.i<0?intro(focus):st.i<n?request(focus):st.i===n?survey(focus):results(focus)};
+draw();
+}</script>
+</body></html>

@@ -61,6 +61,13 @@ header nav a[aria-current]{font-weight:600;box-shadow:inset 0 -3px var(--ink)}
 <iframe class="study" id="study" src="decision-layer.html?embed" title="Majest Decision Layer study"></iframe>
 </div></section>
 
+<section class="band" id="ask-or-act" style="padding-top:0"><div class="in">
+<div class="proj"><div><p class="meta">Research project 2 · Early version</p><h2>Ask or Act</h2>
+<p class="lead">AI agents now do many small jobs in a row. In this study, you’re in charge of an online shop and supervise an AI agent as it works through 30 actions.</p></div>
+<a class="btn" href="ask-or-act/">Open full screen</a></div>
+<iframe class="study" src="ask-or-act/?embed" title="Ask or Act study"></iframe>
+</div></section>
+
 <section class="band slab"><div class="in">
 <h2>Six parts of a good decision with AI</h2>
 <div class="three">
@@ -76,16 +83,16 @@ header nav a[aria-current]{font-weight:600;box-shadow:inset 0 -3px var(--ink)}
 <h2>What we don’t know yet</h2>
 <ul class="limits">
 <li>The six parts are a starting idea, not a proven framework.</li>
-<li>The first study covers only some of them.</li>
-<li>We haven’t run it with participants yet, so there are no findings to report.</li>
+<li>Our two studies cover only some of them.</li>
+<li>We haven’t run either study with participants yet, so there are no findings to report.</li>
 </ul></div></section>
 </main>
 <footer><div class="in"><div><span class="logo">One Majest</span><p>Human-centric agentic AI. Founded by Nisha Sapkota.</p></div>
 <p>One Majest is an early-stage independent research project. It does not provide investment, tax or legal advice.</p></div></footer>
 <script>{
-const frame=document.getElementById('study');
 addEventListener('message',e=>{
- if(e.source!==frame.contentWindow||!e.data?.study)return;
+ const frame=[...document.querySelectorAll('.study')].find(f=>f.contentWindow===e.source);
+ if(!frame||!e.data?.study)return;
  const {height,top}=e.data.study;
  if(height>0)frame.style.height=height+2+'px';
  if(top)frame.scrollIntoView({block:'start',behavior:'instant'});
